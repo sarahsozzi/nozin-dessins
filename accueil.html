@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maquette accueil version 10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300&family=Host+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--fond:#000;--texte:#fff;--gris:#bdbdbd;--rose:#ec5a6c}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--fond);color:var(--texte);font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6}
+  img{max-width:100%}
+  a{color:inherit}
+  .bandeau{background:#ffd84d;color:#111;font-size:13px;text-align:center;padding:6px 12px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  
+  .haut{position:relative;height:calc(100vh - 32px);min-height:520px;overflow:hidden}
+  .haut video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .voile{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 65%,rgba(0,0,0,.6))}
+  .logo{position:absolute;top:28px;left:5vw;width:200px;z-index:2}
+  
+  .menu{position:sticky;top:0;z-index:20;height:80px;margin-top:-154px;margin-bottom:74px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px}
+  .menu.fixe{background:#000;border-bottom:1px solid var(--rose)}
+  .menu a,.menu button{font:inherit;font-size:18px;color:#fff;background:var(--rose);border:1px solid var(--rose);border-radius:0;padding:15px 30px;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .menu>a:hover,.menu>.sous>button:hover{background:#c9404f;border-color:#c9404f}
+  .sous{position:relative}
+  .liste{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--rose);border-radius:0;min-width:270px;padding:6px}
+  .menu.fixe .liste{bottom:auto;top:calc(100% + 8px)}
+  .sous.ouvert .liste{display:block}
+  .menu .liste a{display:block;border:0;background:none;text-align:left;padding:10px 12px;font-size:16px}
+  .menu .liste a:hover{background:var(--rose)}
+
+  
+  .menu>a,.menu>.sous>button{clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%);border:0}
+  .menu>a:focus-visible,.menu>.sous>button:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+
+  
+  .duo .bouton{border-radius:5px;padding:5px 10px;font-size:16px;line-height:20px;text-transform:uppercase}
+  
+  .panneau .bouton{border-radius:8px;background:transparent;border:1px solid #fff}
+  .panneau .bouton:hover{background:#000;border-color:#fff}
+
+  
+  @media (min-width:768px){
+    .haut{height:min(56.25vw, calc(100vh - 32px));min-height:0;background:#000}
+    .haut video{object-fit:contain}
+  }
+
+  section{padding:72px 5vw}
+  .centre{max-width:900px;margin:0 auto;text-align:center}
+  .surtitre{color:var(--rose);font-size:14px;margin-bottom:12px}
+  h2{font-size:clamp(26px,3vw,38px);line-height:1.2}
+  .duo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:5vw;align-items:start;max-width:1300px;margin:0 auto}
+  .duo h1{font-size:clamp(40px,6.4vw,92px);line-height:1.02;text-transform:uppercase}
+  .duo p{font-size:clamp(17px,1.7vw,23px);margin-bottom:18px}
+  .duo .bouton{margin-top:14px}
+  .bouton{display:inline-block;background:var(--rose);border:1px solid var(--rose);border-radius:0;padding:13px 28px;text-decoration:none;font-size:16px}
+  .bouton:hover{background:#c9404f;border-color:#c9404f}
+
+  
+  .expertises{padding-left:0;padding-right:0}
+  .expertises .centre{margin-bottom:34px}
+  .colonnes{display:flex;gap:2px;height:520px;background:#000}
+  .colonne{position:relative;flex:1;overflow:hidden;background:#222 center/cover no-repeat;cursor:pointer}
+  .colonne::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.82))}
+  .titre{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;background:none;border:0;color:#fff;font:inherit;font-size:clamp(17px,1.5vw,26px);font-weight:bold;text-align:left;text-transform:uppercase;cursor:pointer}
+  .titre span{color:var(--rose);margin-left:8px}
+  .panneau{position:absolute;z-index:3;top:0;bottom:0;right:0;width:48%;background:var(--rose);padding:32px;display:flex;flex-direction:column;justify-content:center;opacity:0;visibility:hidden}
+  .panneau h3{font-size:22px;line-height:1.25;text-transform:uppercase;margin-bottom:16px}
+  .panneau p{font-size:16px}
+  .panneau .bouton{margin-top:24px;align-self:flex-start}
+  .fermer{position:absolute;top:10px;right:14px;background:none;border:0;color:#fff;font-size:28px;cursor:pointer}
+  .colonne.ouverte{flex:3;cursor:default}
+  .colonne.ouverte .panneau{opacity:1;visibility:visible}
+  .colonne.ouverte .titre{display:none}
+
+  
+  .clients{text-align:center;overflow:hidden;padding-left:0;padding-right:0}
+  .bande{display:flex;width:max-content;margin-top:30px;animation:defile 45s linear infinite}
+  .bande div{display:flex;align-items:center;gap:56px;padding-right:56px}
+  .bande img{height:56px;width:auto;max-width:170px;object-fit:contain}
+  @keyframes defile{to{transform:translateX(-50%)}}
+
+  .partenaire{display:flex;gap:18px;align-items:center;justify-content:center;flex-wrap:wrap;padding-top:0;color:var(--gris);font-size:14px}
+  .partenaire img{height:40px}
+
+  
+  .avis{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:36px auto 0;align-items:start}
+  .avis article{border:1px solid #333;border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px}
+  .avis img{height:46px;width:auto;align-self:flex-start;max-width:150px;object-fit:contain}
+  .avis blockquote{font-size:14px}
+  .avis cite{font-style:normal;color:var(--gris);font-size:13px}
+  .avis a{color:var(--rose);font-size:14px}
+
+  .photo{width:100%;height:60vh;object-fit:cover;display:block}
+
+  
+  footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:48px;padding:96px 5vw 28px;background:linear-gradient(0deg,var(--rose),#000);color:#fff;text-transform:uppercase;font-size:14px}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .appel h2{font-size:clamp(30px,4.6vw,68px);font-weight:400;line-height:1.05}
+  .appel .bouton{display:inline-block;vertical-align:middle;margin-left:14px;background:var(--rose);border:1px solid var(--rose);border-radius:5px;padding:5px 10px;font-size:14px;line-height:20px;letter-spacing:0}
+  .appel .bouton:hover{background:#c9404f;border-color:#c9404f;text-decoration:none}
+  .appel .courriel{display:inline-block;margin-top:6px;font-size:clamp(24px,4.2vw,62px);line-height:1.15;text-transform:none;overflow-wrap:anywhere}
+  footer nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}
+  .adresse{padding-top:8px;text-align:right}
+  .pied-logo{width:150px;align-self:end;filter:brightness(0) invert(1)}
+  footer small{font-size:13px;align-self:end}
+
+  .message{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#ffd84d;color:#111;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;display:none;width:max-content;max-width:90vw;text-align:center}
+
+  @media (max-width:991px){
+    .colonnes{flex-direction:column;height:auto}
+    .colonne{flex:none;height:170px}
+    .colonne.ouverte{flex:none;height:auto;min-height:380px}
+    .panneau{position:relative;width:100%;min-height:380px;display:none}
+    .colonne.ouverte .panneau{display:flex}
+    .avis{grid-template-columns:1fr;max-width:640px}
+  }
+  @media (max-width:767px){
+    footer{grid-template-columns:1fr;row-gap:28px;padding:56px 5vw 28px}
+    .appel .bouton{display:table;margin:14px 0 6px}
+    footer nav{padding-top:0}
+    .adresse{text-align:left;padding-top:0}
+    section{padding:52px 5vw}
+    .expertises,.clients{padding-left:0;padding-right:0}
+    .partenaire{padding-top:0}
+    .logo{width:150px;top:20px}
+    .duo{grid-template-columns:1fr;gap:24px}
+    .menu{gap:5px;padding:0 6px}
+    .menu a,.menu button{font-size:14px;padding:14px 10px}
+    .menu .liste a{font-size:15px}
+    .liste{min-width:240px}
+    .panneau{padding:28px 22px}
+    .bande div{gap:28px;padding-right:28px}
+    .bande img{height:36px;max-width:110px}
+    .photo{height:36vh}
+  }
+  @media (max-width:359px){
+    .menu{gap:4px;padding:0 4px}
+    .menu a,.menu button{font-size:12px;padding:13px 7px}
+  }
+
+  
+  .menu>a,.menu>.sous{flex:0 1 170px;min-width:0;text-align:center}
+  .menu>.sous>button{width:100%}
+  .menu>a,.menu>.sous>button{padding-left:0;padding-right:0}
+  @media (max-width:767px){ .menu>a,.menu>.sous{flex:1 1 0} .menu a,.menu button{font-size:13px} }
+  @media (max-width:359px){ .menu>a,.menu>.sous>button{font-size:11px} }
+
+  
+  body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  button{font-family:inherit}
+
+  
+  .menu>a,.menu>.sous>button{text-transform:uppercase;font-size:21px}
+  @media (max-width:767px){ .menu{gap:4px} .menu>a,.menu>.sous>button{font-size:clamp(10.5px,calc((100vw - 24px)/28),17px)} }
+
+  
+  .menu>a,.menu>.sous>button{padding-top:8px;padding-bottom:8px}
+  @media (max-width:767px){ .menu>a,.menu>.sous>button{padding-top:10px;padding-bottom:10px} }
+
+  
+  .menu.fixe{background:rgba(0,0,0,.5)}
+</style>
+</head>
+<body>
+
+<div class="bandeau">Maquette version 10. Ce n'est pas le vrai site.</div>
+
+<header class="haut" id="haut">
+  <video autoplay muted loop playsinline poster="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab%2F69e29060f209c74d9a0c3dcd_NozinProd%20-%20REELS%202026_poster.0000000.jpg">
+    <source src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab%2F69e29060f209c74d9a0c3dcd_NozinProd%20-%20REELS%202026_mp4.mp4" type="video/mp4">
+  </video>
+  <div class="voile"></div>
+  <img class="logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <a href="#" data-hors>Projets</a>
+  <div class="sous" id="sous">
+    <button type="button" id="btn-sous" aria-expanded="false">Expertises ▾</button>
+    <div class="liste">
+      <a href="#" data-hors>Conférences &amp; évènements</a>
+      <a href="#" data-hors>Productions audiovisuelles</a>
+      <a href="#" data-hors>Projets spéciaux</a>
+    </div>
+  </div>
+  <a href="#" data-hors>À propos</a>
+  <a href="#" class="contact" data-hors>Contact</a>
+</nav>
+
+<section class="presentation">
+  <div class="duo">
+    <h1>Nozin Prod</h1>
+    <div>
+      <p>Nous accompagnons la mise en œuvre de projets audiovisuels et événementiels à Saint-Martin.</p>
+      <p>Conférences, événements, production vidéo, dispositifs techniques : notre équipe coordonne chaque étape pour garantir une exécution fluide et maîtrisée.</p>
+      <p>Présents sur l’ensemble de l’île, nous intervenons aux côtés d’entreprises, d’institutions et d’organisateurs avec une approche structurée et opérationnelle.</p>
+      <a href="#" class="bouton" data-hors>Travaillons ensemble</a>
+    </div>
+  </div>
+</section>
+
+<section class="expertises">
+  <div class="centre"><h2>Expertises</h2></div>
+  <div class="colonnes">
+    <div class="colonne" style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a3e9b9dd8eb77e5e6427194_Capture%20d%E2%80%99e%CC%81cran%202026-06-26%20a%CC%80%2011.32.40.png')">
+      <button class="titre" type="button" aria-expanded="false">Conférences &amp; évènements<wbr><span>+</span></button>
+      <div class="panneau">
+        <button class="fermer" type="button" aria-label="Fermer">×</button>
+        <h3>Conférences &amp; évènements</h3>
+        <p>Nous accompagnons la mise en place technique de vos conférences et événements, en assurant la coordination audiovisuelle et la gestion des dispositifs de captation, diffusion et projection.</p>
+        <a href="#" class="bouton" data-hors>En savoir plus</a>
+      </div>
+    </div>
+    <div class="colonne" style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a467603f1176d268090c901_Capture%20d%E2%80%99e%CC%81cran%202026-07-02%20a%CC%80%2010.30.23.png')">
+      <button class="titre" type="button" aria-expanded="false">Productions audiovisuelles<wbr><span>+</span></button>
+      <div class="panneau">
+        <button class="fermer" type="button" aria-label="Fermer">×</button>
+        <h3>Productions audiovisuelles</h3>
+        <p>Nous concevons et produisons des contenus audiovisuels, du cadrage initial à la livraison finale, en nous adaptant aux formats, aux contraintes de diffusion et aux objectifs du projet.</p>
+        <a href="#" class="bouton" data-hors>En savoir plus</a>
+      </div>
+    </div>
+    <div class="colonne" style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a4678c11a4df7f11a215e6f_Capture%20d%E2%80%99e%CC%81cran%202026-07-02%20a%CC%80%2010.41.56.png')">
+      <button class="titre" type="button" aria-expanded="false">Projets spéciaux<wbr><span>+</span></button>
+      <div class="panneau">
+        <button class="fermer" type="button" aria-label="Fermer">×</button>
+        <h3>Projets spéciaux</h3>
+        <p>Nous concevons et mettons en œuvre des dispositifs audiovisuels spécifiques pour des événements, installations ou activations, en combinant projection, vidéo, lumière et synchronisation.</p>
+        <a href="#" class="bouton" data-hors>En savoir plus</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="clients">
+  <p class="surtitre">Nos Clients</p>
+  <div class="bande" id="bande"><div id="logos"></div></div>
+</section>
+
+<section class="partenaire">
+  <span>Partenaire technique : son, lumière et scène</span>
+  <img src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69efa9c763e84fa64b6aae4b_Logo%20soundmaster.png" alt="Logo Soundmaster">
+</section>
+
+<section>
+  <div class="centre"><h2>Retours d’expérience</h2></div>
+  <div class="avis">
+    <article>
+      <img src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69e272b622ba3fb7595f8295_Color_Me_SXM_Logo_Paint.png" alt="Logo Color Me SXM">
+      <blockquote lang="en">"The team at Nozin is amazing! They have assisted in capturing several community projects for our Foundation. They understand how both create a visually nice product, but also with a clear storyline highlighting people and impact, which is important for us. We look forward to working with them again."</blockquote>
+      <cite>Laura Bijnsdorp, Be The Change Foundation x COLOR ME SXM</cite>
+      <a href="#" data-hors>Voir le projet</a>
+    </article>
+    <article>
+      <img src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/6a01e90a7850b6a9c17fb0d2_claytonpropertiesgroup-logo-final.webp" alt="Logo Clayton Properties Group">
+      <blockquote lang="en">"From start to finish, your expertise and creativity made a significant impact on our event. Your innovative setups and thoughtful suggestions for displaying our content truly elevated the experience. We especially appreciated the guidance you provided on formatting content across all nine monitors for maximum effect. Throughout the process, your team was professional, patient, and a pleasure to work with. Our team learned so much from collaborating with you, and we couldn’t have asked for a better AV partner. Thank you again for helping make our event a success. We look forward to working together in the future!"</blockquote>
+      <cite>Elizabeth McDonald, Director of Events at Clayton</cite>
+      <a href="#" data-hors>Voir le projet</a>
+    </article>
+    <article>
+      <img src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/6a16f203f85325209f178862_smdflogo_white.png" alt="Logo SMDF">
+      <blockquote lang="en">"Working with Nozin Prod is truly a dream come true. Their process, creativity, and team dynamic is unmatched. From the very start, they understood our vision for a locally-relevant and recognizable animation, worked closely with us on edits and adjustments and delivered on time and with professionalism all the way through. It's hard to consider anyone else after working with them!"</blockquote>
+      <cite>Melanie Choisy SMDF/BTCF</cite>
+      <a href="#" data-hors>Voir le projet</a>
+    </article>
+  </div>
+</section>
+
+<img class="photo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69e29f59356822928d08fc1f_CR1_2527.jpg" alt="Cartes posées sur une table noire, devant des écrans allumés">
+
+<footer>
+  <div class="appel">
+    <h2>Vous avez<br>un projet ? <a href="#" class="bouton" data-hors>Demander un devis</a></h2>
+    <a class="courriel" href="mailto:nozinprod@gmail.com">nozinprod@gmail.com</a>
+  </div>
+  <nav aria-label="Réseaux sociaux">
+    <a href="#" data-hors>Instagram</a>
+    <a href="#" data-hors>LinkedIn</a>
+    <a href="#" data-hors>YouTube</a>
+    <a href="#" data-hors>Facebook</a>
+  </nav>
+  <div class="adresse"><a href="#" data-hors>22 ancien K-dis, Saint Martin 97150,<br>Saint-Martin</a></div>
+  <img class="pied-logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+  <small>© NOZINPROD. 2026.</small>
+</footer>
+
+<div class="message" id="message" role="status">Cette maquette montre seulement l'accueil.</div>
+
+<script>
+  var base = "https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/";
+  var logos = [
+    "69e26d7ba6dee8b0eb920b2e_LOGO%20TF1.webp","69e272f04c38555db23eea86_344933d5-882e-462c-844d-170836c99eb0.png",
+    "69e26d7b12bcc87184b255ba_LOGO%20FRANCE%20TV.webp","69e26d7b3ea316086025d955_LOGO%20OT.webp","69e26d7ba9f3c01a5ec9b539_LOGO%20CCISM.webp",
+    "69e26ebad53de3d493e18b15_Logo.svg","69e26f8979bed2fe8ddaecd4_IOTV_logo_blanc.png","69e272b622ba3fb7595f8295_Color_Me_SXM_Logo_Paint.png",
+    "69e2774141941ce11904f2d4_chococarib_white.png","69e27409ed56f1a23126d4ae_Logo%20Plays2b%20-%20Sympa%20avec%20drapeaux%202%20nations.png",
+    "69e278b4bdb8c2288b69af7d_saint_martin_all_white.png","69e27771c1fdb65205ca41a9_plastic_free_sxm_white.png","69e2798a23fdc586669edd08_vellor_white.png",
+    "6a16f203f85325209f178862_smdflogo_white.png","6a16f227a25c3204fb062990_logo%2Bwhite.webp","6a16f290cefb172b2f5ccfc0_funtopialogo18062014.jpg",
+    "6a16f2d4cb7f9db773e5e5e0_logo_Semsamar-1.webp"
+  ];
+  var rangee = document.getElementById("logos");
+  logos.forEach(function (nom) {
+    var img = document.createElement("img");
+    img.src = base + nom; img.alt = "Logo d'un client";
+    rangee.appendChild(img);
+  });
+  var copie = rangee.cloneNode(true);
+  copie.removeAttribute("id"); copie.setAttribute("aria-hidden", "true");
+  document.getElementById("bande").appendChild(copie);
+
+  var colonnes = document.querySelectorAll(".colonne");
+  function ouvrir(cible) {
+    colonnes.forEach(function (c) {
+      var actif = c === cible;
+      c.classList.toggle("ouverte", actif);
+      c.querySelector(".titre").setAttribute("aria-expanded", actif);
+    });
+  }
+  colonnes.forEach(function (c) {
+    c.addEventListener("click", function (e) {
+      if (e.target.closest(".fermer")) { ouvrir(null); }
+      else if (!c.classList.contains("ouverte")) { ouvrir(c); }
+    });
+  });
+
+  var menu = document.getElementById("menu"), sous = document.getElementById("sous"), bouton = document.getElementById("btn-sous");
+  function fermerSous() { sous.classList.remove("ouvert"); bouton.setAttribute("aria-expanded", "false"); }
+  function suivre() { menu.classList.toggle("fixe", menu.getBoundingClientRect().top <= 1); }
+  window.addEventListener("scroll", suivre, { passive: true }); suivre();
+  bouton.addEventListener("click", function (e) {
+    e.stopPropagation();
+    bouton.setAttribute("aria-expanded", sous.classList.toggle("ouvert"));
+  });
+  document.addEventListener("click", fermerSous);
+
+  var message = document.getElementById("message"), minuterie;
+  document.querySelectorAll("[data-hors]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      message.style.display = "block";
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { message.style.display = "none"; }, 2200);
+    });
+  });
+</script>
+</body>
+</html>
