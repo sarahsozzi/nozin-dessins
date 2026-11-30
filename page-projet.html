@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dessin page projet, version 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300&family=Host+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--rose:#ec5a6c;--gris:#bdbdbd;--serif:"Hahmlet",Georgia,serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:#fff;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  img{max-width:100%}
+  a{color:inherit}
+  .bandeau{background:#ffd84d;color:#111;font-size:13px;text-align:center;padding:6px 12px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .haut{position:relative;height:calc(100vh - 32px);min-height:520px;max-height:900px;display:flex;align-items:center;justify-content:center;padding:110px 5vw 130px;background:#111 url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a16fda30994d09636152452_image_high.jpg') center/cover no-repeat}
+  .haut::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.25) 40%,rgba(0,0,0,.7))}
+  .logo{position:absolute;top:24px;left:16px;width:clamp(190px,26vw,430px);z-index:2}
+  .haut h1{position:relative;font-size:clamp(34px,4.6vw,68px);font-weight:400;line-height:1.1;text-align:center;text-transform:uppercase;max-width:1100px;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+
+  .menu{position:sticky;top:0;z-index:20;height:80px;margin-top:-105px;margin-bottom:25px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;border-bottom:1px solid transparent}
+  .menu.fixe{background:rgba(0,0,0,.5);border-bottom-color:var(--rose)}
+  .menu a,.menu button{font:inherit;color:#fff;background:var(--rose);border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .menu>a,.menu>.sous{flex:0 1 170px;min-width:0;text-align:center}
+  .menu>a,.menu>.sous>button{text-transform:uppercase;font-size:21px;padding:8px 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+  .menu>.sous>button{width:100%}
+  .menu>a:hover,.menu>.sous>button:hover{background:#c9404f}
+  .menu>a:focus-visible,.menu>.sous>button:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+  .sous{position:relative}
+  .liste{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--rose);min-width:270px;padding:6px;text-align:left}
+  .menu.fixe .liste{bottom:auto;top:calc(100% + 8px)}
+  .sous.ouvert .liste{display:block}
+  .menu .liste a{display:block;background:none;padding:10px 12px;font-size:16px}
+  .menu .liste a:hover{background:var(--rose)}
+
+  .description{max-width:1160px;margin:0 auto;padding:72px 5vw 96px;text-align:center}
+  .description p{font-family:var(--serif);font-weight:300;font-size:clamp(20px,2.2vw,32px);line-height:1.55}
+
+  .large{background:#000}
+  .video{position:relative;width:100%;max-width:1180px;margin:0 auto}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+  .colonnes{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,1.25fr);gap:32px;padding:96px 5vw 56px}
+  .etiquette{color:var(--rose);font-size:14px;text-transform:uppercase;margin-bottom:14px}
+  .colonnes ul{list-style:none;font-family:var(--serif);font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.4}
+  .colonnes li{margin-bottom:8px}
+  .colonnes li a{text-decoration:none}
+  .colonnes li a:hover{color:var(--rose)}
+  .fiche{display:flex;flex-direction:column;gap:26px;font-size:16px}
+  .fiche span{display:block;color:var(--rose);font-size:14px;line-height:1.6;text-transform:uppercase;margin-bottom:14px}
+  .fiche img{display:block;width:240px;max-width:100%;height:110px;object-fit:contain;object-position:left}
+
+  .duo-photos{display:grid;grid-template-columns:minmax(0,69fr) minmax(0,30fr);gap:1vw;align-items:start;padding:0 0 24px}
+  .duo-photos img{display:block;width:100%;object-fit:cover}
+  .duo-photos img:first-child{aspect-ratio:3/2}
+  .duo-photos img:last-child{aspect-ratio:4/5;margin-top:14vw}
+
+  .texte{max-width:1040px;margin:0 auto;padding:96px 5vw;text-align:center}
+  .texte h2{color:var(--rose);font-size:15px;font-weight:400;text-transform:uppercase;margin-bottom:22px}
+  .texte p{font-family:var(--serif);font-weight:300;font-size:clamp(18px,1.7vw,25px);line-height:1.6;margin-bottom:22px}
+
+  .ligne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;padding:64px 5vw;border-top:1px solid rgba(236,90,108,.5)}
+  .ligne h2{font-size:clamp(26px,3vw,42px);font-weight:400;line-height:1.15;text-transform:uppercase}
+  .similaires{list-style:none;font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.3vw,34px);line-height:1.5}
+  .similaires a{text-decoration:none}
+  .similaires a:hover{color:var(--rose)}
+
+  .derniere{padding-bottom:96px}
+
+  footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:48px;padding:96px 5vw 28px;background:linear-gradient(0deg,var(--rose),#000);color:#fff;text-transform:uppercase;font-size:14px;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .appel h2{font-size:clamp(30px,4.6vw,68px);font-weight:400;line-height:1.05}
+  .appel .bouton{display:inline-block;vertical-align:middle;margin-left:14px;background:var(--rose);border:1px solid var(--rose);border-radius:5px;padding:5px 10px;font-size:14px;line-height:20px;letter-spacing:0}
+  .appel .bouton:hover{background:#c9404f;border-color:#c9404f;text-decoration:none}
+  .appel .courriel{display:inline-block;margin-top:6px;font-size:clamp(24px,4.2vw,62px);line-height:1.15;text-transform:none;overflow-wrap:anywhere}
+  footer nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}
+  .adresse{padding-top:8px;text-align:right}
+  .pied-logo{width:150px;align-self:end;filter:brightness(0) invert(1)}
+  footer small{font-size:13px;align-self:end}
+
+  .message{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#ffd84d;color:#111;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;display:none;width:max-content;max-width:90vw;text-align:center}
+
+  @media (max-width:991px){
+    .colonnes{grid-template-columns:1fr 1fr}
+    .colonnes > div:first-child{grid-column:1 / -1}
+    .fiche{flex-direction:row;gap:48px}
+  }
+  @media (max-width:767px){
+    .derniere{padding-bottom:60px}
+    .haut{height:calc(100svh - 32px);min-height:520px}
+    .logo{width:190px;top:20px;left:5vw}
+    .menu{gap:4px;padding:0 6px}
+    .menu>a,.menu>.sous{flex:1 1 0}
+    .menu>a,.menu>.sous>button{font-size:clamp(10.5px,calc((100vw - 24px)/28),17px);padding:10px 0}
+    .liste{min-width:240px}
+    .description{padding-top:48px;padding-bottom:64px}
+    .colonnes{grid-template-columns:1fr;gap:40px;padding:64px 5vw 40px}
+    .duo-photos{grid-template-columns:1fr;gap:8px}
+    .duo-photos img:last-child{margin-top:0}
+    .texte{padding-top:60px;padding-bottom:60px}
+    .ligne{grid-template-columns:1fr;gap:18px;padding:48px 5vw}
+    footer{grid-template-columns:1fr;row-gap:28px;padding:56px 5vw 28px}
+    .appel .bouton{display:table;margin:14px 0 6px}
+    footer nav{padding-top:0}
+    .adresse{text-align:left;padding-top:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau">Dessin de la page d'un projet, version 3. Ce n'est pas le vrai site.</div>
+
+<header class="haut">
+  <img class="logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+  <h1>La Gâterie SXM</h1>
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <a href="#" data-hors>Projets</a>
+  <div class="sous" id="sous">
+    <button type="button" id="btn-sous" aria-expanded="false">Expertises ▾</button>
+    <div class="liste">
+      <a href="#" data-hors>Conférences &amp; évènements</a>
+      <a href="#" data-hors>Productions audiovisuelles</a>
+      <a href="#" data-hors>Projets spéciaux</a>
+    </div>
+  </div>
+  <a href="#" data-hors>À propos</a>
+  <a href="#" class="contact" data-hors>Contact</a>
+</nav>
+
+<section class="description">
+  <p>La Gâterie SXM nous a contactés à l’été 2022 afin de réaliser plusieurs campagnes vidéo destinées à promouvoir ses nouvelles collections de cupcakes et créations gourmandes.</p>
+</section>
+
+<section class="large">
+  <div class="video" style="aspect-ratio:16/9"><iframe src="https://www.youtube-nocookie.com/embed/phLO4xTIH1k" title="Vidéo 1 du projet La Gâterie SXM" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+</section>
+
+<section class="colonnes">
+  <div>
+    <div class="fiche">
+      <div><span>Client</span><img src="https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a15c2800a2cbe225469b908_logo%2Bwhite.webp" alt="La Gâterie SXM"></div>
+      <div><span>Date</span>07/2022</div>
+    </div>
+  </div>
+  <div>
+    <p class="etiquette">Domaine d’expertise</p>
+    <ul><li><a href="#" data-hors>Productions audiovisuelles</a></li></ul>
+  </div>
+  <div>
+    <p class="etiquette">Expertises utilisées pour le projet</p>
+    <ul>
+      <li>Production de campagnes vidéo promotionnelles</li>
+      <li>Création de contenus courts pour les réseaux sociaux</li>
+      <li>Réalisation de reels et formats publicitaires</li>
+      <li>Shooting photo produit</li>
+      <li>Direction artistique et mise en scène culinaire</li>
+      <li>Création de contenus adaptés aux campagnes saisonnières</li>
+    </ul>
+  </div>
+</section>
+
+<section class="duo-photos">
+  <img src="https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a16f86d08d7de90ee48c430_IMG_5446.jpg" alt="Photo du projet La Gâterie SXM">
+  <img src="https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a16fef17db7a603d7b88f78_IMG_5443.jpg" alt="Photo du projet La Gâterie SXM">
+</section>
+
+<section class="texte">
+  <h2>Notre vision</h2>
+  <p>À chaque nouvelle sortie de produits, la marque souhaitait proposer des contenus visuels originaux capables de mettre en avant l’univers coloré et créatif de ses pâtisseries. Chaque demande apportait de nouveaux goûts, de nouvelles ambiances et surtout de nouvelles idées de mise en scène.</p>
+  <p>Au fil des années, nous avons accompagné la marque sur différentes campagnes saisonnières et événementielles autour de grandes thématiques comme Halloween, Noël, Pâques, l’été, la fête des mères ou encore la fête des pères.</p>
+</section>
+
+<section class="large">
+  <div class="video" style="aspect-ratio:4/3"><iframe src="https://www.youtube-nocookie.com/embed/LmHMS2PtPm0" title="Vidéo 2 du projet La Gâterie SXM" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+</section>
+
+<section class="texte">
+  <h2>Notre approche</h2>
+  <p>Pour ces productions, nous avons mis en place des tournages pensés spécialement pour les réseaux sociaux avec un travail important sur les mouvements de caméra, les textures et les couleurs des produits.</p>
+  <p>Nous utilisons notamment un slider motorisé permettant de réaliser des mouvements fluides et précis afin d’apporter une dimension plus dynamique et immersive aux vidéos. Chaque campagne était conçue autour d’un univers visuel spécifique correspondant à la saison ou à l’événement mis en avant.</p>
+  <p>En parallèle des reels vidéo, nous réalisions également des shootings photo produits afin de fournir à la marque une banque de contenus complète pour sa communication digitale et promotionnelle.</p>
+  <p>Les différentes campagnes ont permis à La Gâterie SXM de renforcer sa présence sur les réseaux sociaux grâce à des contenus visuels cohérents, créatifs et facilement identifiables.</p>
+  <p>Cette collaboration récurrente a également permis de construire une identité visuelle forte autour des différentes collections saisonnières de la marque et de fidéliser sa communauté au fil des années.</p>
+</section>
+
+<section class="large derniere">
+  <div class="video" style="aspect-ratio:4/3"><iframe src="https://www.youtube-nocookie.com/embed/Sazy2__5snk" title="Vidéo 3 du projet La Gâterie SXM" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div>
+</section>
+
+<section class="ligne">
+  <h2>Projets similaires</h2>
+  <div>
+    <ul class="similaires">
+      <li><a href="#" data-hors>Documentaire CCISM</a></li>
+      <li><a href="#" data-hors>Plastic Free SXM</a></li>
+      <li><a href="#" data-hors>Color Me SXM</a></li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="appel">
+    <h2>Vous avez<br>un projet ? <a href="#" class="bouton" data-hors>Demander un devis</a></h2>
+    <a class="courriel" href="mailto:nozinprod@gmail.com">nozinprod@gmail.com</a>
+  </div>
+  <nav aria-label="Réseaux sociaux">
+    <a href="#" data-hors>Instagram</a>
+    <a href="#" data-hors>LinkedIn</a>
+    <a href="#" data-hors>YouTube</a>
+    <a href="#" data-hors>Facebook</a>
+  </nav>
+  <div class="adresse"><a href="#" data-hors>22 ancien K-dis, Saint Martin 97150,<br>Saint-Martin</a></div>
+  <img class="pied-logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+  <small>© NOZINPROD. 2026.</small>
+</footer>
+
+<div class="message" id="message" role="status">Ce dessin montre seulement une page de projet.</div>
+
+<script>
+  var menu = document.getElementById("menu"), sous = document.getElementById("sous"), bouton = document.getElementById("btn-sous");
+  function fermerSous() { sous.classList.remove("ouvert"); bouton.setAttribute("aria-expanded", "false"); }
+  function suivre() { menu.classList.toggle("fixe", menu.getBoundingClientRect().top <= 0.5 && window.scrollY > 0); }
+  window.addEventListener("scroll", suivre, { passive: true }); suivre();
+  bouton.addEventListener("click", function (e) {
+    e.stopPropagation();
+    bouton.setAttribute("aria-expanded", sous.classList.toggle("ouvert"));
+  });
+  document.addEventListener("click", fermerSous);
+
+  var message = document.getElementById("message"), minuterie;
+  document.querySelectorAll("[data-hors]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      message.style.display = "block";
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { message.style.display = "none"; }, 2200);
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dessin page Projets, version 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300&family=Host+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--rose:#ec5a6c;--gris:#bdbdbd;--serif:"Hahmlet",Georgia,serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:#fff;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  img{max-width:100%}
+  a{color:inherit}
+  .bandeau{background:#ffd84d;color:#111;font-size:13px;text-align:center;padding:6px 12px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .haut{position:relative;height:clamp(420px,62vh,640px);background:#111 url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a16f86d08d7de90ee48c430_IMG_5446.jpg') center/cover no-repeat}
+  .haut::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.1) 40%,rgba(0,0,0,.6))}
+  .logo{position:absolute;top:24px;left:16px;width:clamp(190px,26vw,430px);z-index:2}
+
+  .menu{position:sticky;top:0;z-index:20;height:80px;margin-top:-105px;margin-bottom:25px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;border-bottom:1px solid transparent}
+  .menu.fixe{background:rgba(0,0,0,.5);border-bottom-color:var(--rose)}
+  .menu a,.menu button{font:inherit;color:#fff;background:var(--rose);border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .menu>a,.menu>.sous{flex:0 1 170px;min-width:0;text-align:center}
+  .menu>a,.menu>.sous>button{text-transform:uppercase;font-size:21px;padding:8px 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+  .menu>.sous>button{width:100%}
+  .menu>a:hover,.menu>.sous>button:hover{background:#c9404f}
+  .menu>a:focus-visible,.menu>.sous>button:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+  .sous{position:relative}
+  .liste{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--rose);min-width:270px;padding:6px;text-align:left}
+  .menu.fixe .liste{bottom:auto;top:calc(100% + 8px)}
+  .sous.ouvert .liste{display:block}
+  .menu .liste a{display:block;background:none;padding:10px 12px;font-size:16px}
+  .menu .liste a:hover{background:var(--rose)}
+
+  .choix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start;padding:72px 5vw 64px}
+  .choix h1{font-size:clamp(32px,4vw,58px);font-weight:400;line-height:1.1;text-transform:uppercase}
+  .etiquette{color:var(--rose);font-size:14px;text-transform:uppercase;margin-bottom:12px}
+  .domaines{list-style:none}
+  .domaines button{background:none;border:0;padding:3px 0;color:#fff;font-family:var(--serif);font-weight:300;font-size:clamp(21px,2.3vw,34px);line-height:1.4;text-align:left;cursor:pointer}
+  .domaines.trie button{color:#777}
+  .domaines button[aria-pressed="true"]{color:var(--rose)}
+  @media (hover:hover){ .domaines button:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px} }
+  .petit-texte{max-width:720px;margin-top:22px;font-size:clamp(16px,1.35vw,19px)}
+  [hidden]{display:none!important}
+
+  .grille{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 16px;padding:0 16px 96px}
+  .projet{text-decoration:none;display:flex;flex-direction:column;justify-content:flex-end}
+  .projet strong{font-weight:400;font-size:18px;line-height:1.4;margin-bottom:8px}
+  .projet:hover strong{color:var(--rose)}
+  .projet i{display:block;aspect-ratio:4/3;background:#1b1b1b center/cover no-repeat}
+  .projet i.sans{display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:var(--gris)}
+
+  footer{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:48px;padding:96px 5vw 28px;background:linear-gradient(0deg,var(--rose),#000);color:#fff;text-transform:uppercase;font-size:14px;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  footer a{text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  .appel h2{font-size:clamp(30px,4.6vw,68px);font-weight:400;line-height:1.05}
+  .appel .bouton{display:inline-block;vertical-align:middle;margin-left:14px;background:var(--rose);border:1px solid var(--rose);border-radius:5px;padding:5px 10px;font-size:14px;line-height:20px;letter-spacing:0}
+  .appel .bouton:hover{background:#c9404f;border-color:#c9404f;text-decoration:none}
+  .appel .courriel{display:inline-block;margin-top:6px;font-size:clamp(24px,4.2vw,62px);line-height:1.15;text-transform:none;overflow-wrap:anywhere}
+  footer nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding-top:8px}
+  .adresse{padding-top:8px;text-align:right}
+  .pied-logo{width:150px;align-self:end;filter:brightness(0) invert(1)}
+  footer small{font-size:13px;align-self:end}
+
+  .message{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#ffd84d;color:#111;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;display:none;width:max-content;max-width:90vw;text-align:center}
+
+  @media (max-width:991px){
+    .grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:767px){
+    .haut{height:420px}
+    .logo{width:190px;top:20px;left:5vw}
+    .menu{gap:4px;padding:0 6px}
+    .menu>a,.menu>.sous{flex:1 1 0}
+    .menu>a,.menu>.sous>button{font-size:clamp(10.5px,calc((100vw - 24px)/28),17px);padding:10px 0}
+    .liste{min-width:240px}
+    .choix{grid-template-columns:1fr;gap:24px;padding:48px 5vw 40px}
+    .grille{grid-template-columns:1fr;gap:28px;padding:0 16px 60px}
+    footer{grid-template-columns:1fr;row-gap:28px;padding:56px 5vw 28px}
+    .appel .bouton{display:table;margin:14px 0 6px}
+    footer nav{padding-top:0}
+    .adresse{text-align:left;padding-top:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau">Dessin de la page « Projets », version 2. Ce n'est pas le vrai site.</div>
+
+<header class="haut">
+  <img class="logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <a href="#" data-hors>Projets</a>
+  <div class="sous" id="sous">
+    <button type="button" id="btn-sous" aria-expanded="false">Expertises ▾</button>
+    <div class="liste">
+      <a href="#" data-hors>Conférences &amp; évènements</a>
+      <a href="#" data-hors>Productions audiovisuelles</a>
+      <a href="#" data-hors>Projets spéciaux</a>
+    </div>
+  </div>
+  <a href="#" data-hors>À propos</a>
+  <a href="#" class="contact" data-hors>Contact</a>
+</nav>
+
+<section class="choix">
+  <h1>Projets</h1>
+  <div>
+    <p class="etiquette">Domaine d’expertise</p>
+    <ul class="domaines">
+      <li><button type="button" data-filtre="conferences" aria-pressed="false">Conférences &amp; évènements</button></li>
+      <li><button type="button" data-filtre="productions" aria-pressed="false">Productions audiovisuelles</button></li>
+      <li><button type="button" data-filtre="speciaux" aria-pressed="false">Projets spéciaux</button></li>
+    </ul>
+    <p class="petit-texte" data-texte="conferences" hidden>Nous accompagnons la mise en place technique de vos conférences et événements, en assurant la coordination audiovisuelle et la gestion des dispositifs de captation, diffusion et projection.</p>
+    <p class="petit-texte" data-texte="productions" hidden>Nous concevons et produisons des contenus audiovisuels, du cadrage initial à la livraison finale, en nous adaptant aux formats, aux contraintes de diffusion et aux objectifs du projet.</p>
+    <p class="petit-texte" data-texte="speciaux" hidden>Nous concevons et mettons en œuvre des dispositifs audiovisuels spécifiques pour des événements, installations ou activations, en combinant projection, vidéo, lumière et synchronisation.</p>
+  </div>
+</section>
+
+<section class="grille">
+    <a href="#" data-hors class="projet" data-domaine="conferences"><strong>Clayton Properties Group</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a01dfaaa7ea101c60188dd7_IMG_4922.jpg')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="conferences"><strong>CEES</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a43cbb701bab8b08c7ac43d_Capture%20d%E2%80%99e%CC%81cran%202026-06-30%20a%CC%80%2009.59.09.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="conferences"><strong>World Bank Groupe</strong><i class="sans">Photo à venir</i></a>
+    <a href="#" data-hors class="projet" data-domaine="conferences"><strong>Chococarib</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a071f273897386305c4ce13_Capture%20d%E2%80%99e%CC%81cran%202026-05-15%20a%CC%80%2009.26.54.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="conferences"><strong>Miss Saint-Martin / Saint-Barthélémy</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a43c741acf6624bb1f1d2ab_Capture%20d%E2%80%99e%CC%81cran%202026-06-30%20a%CC%80%2009.40.03.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="productions"><strong>Documentaire CCISM</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a2034b9948be0c104e76359_frame_18722.jpg')"></i></a>
+    <a href="page-projet.html" class="projet" data-domaine="productions"><strong>La Gâterie SXM</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a16fda30994d09636152452_image_high.jpg')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="productions"><strong>Plastic Free SXM</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a15b9750c2f5ebd661cb709_Capture%20d%E2%80%99e%CC%81cran%202026-05-26%20a%CC%80%2011.16.59.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="productions"><strong>Color Me SXM</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a1701ef876668f21a9377e3_Capture%20d%E2%80%99e%CC%81cran%202026-05-27%20a%CC%80%2010.37.15.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="productions"><strong>PLAYS2B</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a170d5d411443935bcfedaf_Capture%20d%E2%80%99e%CC%81cran%202026-05-27%20a%CC%80%2011.26.40.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="productions"><strong>Kooyman</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a0726169c65358e80bba41c_PROD2506%20-%20V%20AND%20E%20PUB%20KOOYMAN.00_00_34_23.Still004.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="speciaux"><strong>Animation Telem</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a22de14e4d94213bc5e126e_Capture%20d%E2%80%99e%CC%81cran%202026-06-05%20a%CC%80%2010.32.49.png')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="speciaux"><strong>Mapping CCISM - E Weekend</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a22d3a9ccdfac0deecbad4a__R1_2556.jpg')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="speciaux"><strong>Funtopia</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a22d0f3ad4e196000a052dd_frame_726.jpg')"></i></a>
+    <a href="#" data-hors class="projet" data-domaine="speciaux"><strong>SEMSAMAR 40 ans</strong><i style="background-image:url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a2039b74e8ddfe2b0bf762b_frame_2159.jpg')"></i></a>
+</section>
+
+<footer>
+  <div class="appel">
+    <h2>Vous avez<br>un projet ? <a href="#" class="bouton" data-hors>Demander un devis</a></h2>
+    <a class="courriel" href="mailto:nozinprod@gmail.com">nozinprod@gmail.com</a>
+  </div>
+  <nav aria-label="Réseaux sociaux">
+    <a href="#" data-hors>Instagram</a>
+    <a href="#" data-hors>LinkedIn</a>
+    <a href="#" data-hors>YouTube</a>
+    <a href="#" data-hors>Facebook</a>
+  </nav>
+  <div class="adresse"><a href="#" data-hors>22 ancien K-dis, Saint Martin 97150,<br>Saint-Martin</a></div>
+  <img class="pied-logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+  <small>© NOZINPROD. 2026.</small>
+</footer>
+
+<div class="message" id="message" role="status">Dans ce dessin, seule la page de La Gâterie SXM s'ouvre.</div>
+
+<script>
+  var menu = document.getElementById("menu"), sous = document.getElementById("sous"), bouton = document.getElementById("btn-sous");
+  function fermerSous() { sous.classList.remove("ouvert"); bouton.setAttribute("aria-expanded", "false"); }
+  function suivre() { menu.classList.toggle("fixe", menu.getBoundingClientRect().top <= 0.5 && window.scrollY > 0); }
+  window.addEventListener("scroll", suivre, { passive: true }); suivre();
+  bouton.addEventListener("click", function (e) {
+    e.stopPropagation();
+    bouton.setAttribute("aria-expanded", sous.classList.toggle("ouvert"));
+  });
+  document.addEventListener("click", fermerSous);
+
+  var message = document.getElementById("message"), minuterie;
+  document.querySelectorAll("[data-hors]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      message.style.display = "block";
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { message.style.display = "none"; }, 2200);
+    });
+  });
+</script>
+<script>
+  var choix = document.querySelectorAll("[data-filtre]"), cartes = document.querySelectorAll(".grille .projet"),
+      textes = document.querySelectorAll("[data-texte]"), actif = null;
+  function trier(cle) {
+    actif = cle;
+    choix.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.filtre === cle); });
+    document.querySelector(".domaines").classList.toggle("trie", !!cle);
+    cartes.forEach(function (c) { c.hidden = !!cle && c.dataset.domaine !== cle; });
+    textes.forEach(function (t) { t.hidden = t.dataset.texte !== cle; });
+  }
+  choix.forEach(function (b) { b.addEventListener("click", function () { trier(actif === b.dataset.filtre ? null : b.dataset.filtre); }); });
+</script>
+</body>
+</html>

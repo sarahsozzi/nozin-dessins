@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dessin page Contact, version 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300&family=Host+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{--rose:#ec5a6c;--gris:#bdbdbd;--serif:"Hahmlet",Georgia,serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#000;color:#fff;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  img{max-width:100%}
+  a{color:inherit}
+  .bandeau{background:#ffd84d;color:#111;font-size:13px;text-align:center;padding:6px 12px;height:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  .haut{position:relative;height:clamp(420px,62vh,640px);background:#111 url('https://cdn.prod.website-files.com/69c6f2dc225e6e5854b88725/6a01dfaaa7ea101c60188dd7_IMG_4922.jpg') center/cover no-repeat}
+  .haut::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.1) 40%,rgba(0,0,0,.6))}
+  .logo{position:absolute;top:24px;left:16px;width:clamp(190px,26vw,430px);z-index:2}
+
+  .menu{position:sticky;top:0;z-index:20;height:80px;margin-top:-105px;margin-bottom:25px;display:flex;align-items:center;justify-content:center;gap:12px;padding:0 12px;font-family:"Host Grotesk",Arial,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;border-bottom:1px solid transparent}
+  .menu.fixe{background:rgba(0,0,0,.5);border-bottom-color:var(--rose)}
+  .menu a,.menu button{font:inherit;color:#fff;background:var(--rose);border:0;text-decoration:none;cursor:pointer;white-space:nowrap}
+  .menu>a,.menu>.sous{flex:0 1 170px;min-width:0;text-align:center}
+  .menu>a,.menu>.sous>button{text-transform:uppercase;font-size:21px;padding:8px 0;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+  .menu>.sous>button{width:100%}
+  .menu>a:hover,.menu>.sous>button:hover{background:#c9404f}
+  .menu>a:focus-visible,.menu>.sous>button:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+  .sous{position:relative}
+  .liste{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#111;border:1px solid var(--rose);min-width:270px;padding:6px;text-align:left}
+  .menu.fixe .liste{bottom:auto;top:calc(100% + 8px)}
+  .sous.ouvert .liste{display:block}
+  .menu .liste a{display:block;background:none;padding:10px 12px;font-size:16px}
+  .menu .liste a:hover{background:var(--rose)}
+
+  .haut{background:#000}
+  .fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .haut::before{z-index:1}
+  .etiquette{color:var(--rose);font-size:15px;text-transform:uppercase;margin-bottom:4px}
+  h1,section h2{font-size:clamp(34px,5vw,82px);font-weight:400;line-height:1;text-transform:uppercase}
+
+  .demande,.coordonnees,.ou{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px;align-items:start;padding-left:20px;padding-right:20px}
+  .demande{padding-top:96px;padding-bottom:130px;scroll-margin-top:80px}
+  form{grid-column:2/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:34px 24px}
+  .case{grid-column:span 6;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .demi{grid-column:span 3}
+  .tiers{grid-column:span 2}
+  .case label{font-size:15px;text-transform:uppercase;color:var(--rose)}
+  .case input,.case select,.case textarea{width:100%;min-width:0;height:48px;padding:0;background:transparent;color:#fff;border:0;border-bottom:1px solid #fff;border-radius:0;font-family:var(--serif);font-weight:300;font-size:clamp(19px,1.7vw,26px);color-scheme:dark}
+  .case select{-webkit-appearance:none;appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='white' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center/16px 10px no-repeat}
+  .case select option{background:#000;color:#fff}
+  .case input[type="date"]{-webkit-appearance:none;appearance:none}
+  .case textarea{height:110px;padding-top:6px;resize:vertical}
+  .case :focus-visible{outline:none;border-bottom:3px solid var(--rose)}
+  .envoyer{grid-column:span 6;justify-self:start;background:var(--rose);color:#fff;border:0;padding:14px 48px;font:inherit;font-size:16px;text-transform:uppercase;cursor:pointer;clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
+  .envoyer:hover{background:#c9404f}
+  .envoyer:focus-visible{outline:2px solid #fff;outline-offset:-5px}
+
+  .besoins{grid-column:span 6;border:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
+  .besoins[hidden]{display:none}
+  .besoins legend{float:left;width:100%;grid-column:1/-1;font-size:15px;text-transform:uppercase;color:var(--rose);margin-bottom:2px}
+  .choix{display:flex;gap:12px;align-items:flex-start;font-family:var(--serif);font-weight:300;font-size:clamp(17px,1.4vw,22px);line-height:1.35;cursor:pointer}
+  .choix input{-webkit-appearance:none;appearance:none;flex:0 0 20px;width:20px;height:20px;margin-top:3px;border:1px solid #fff;background:transparent;cursor:pointer}
+  .choix input:checked{border-color:var(--rose);background:var(--rose) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='11'%3E%3Cpath d='M1 5l4 4 8-8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center no-repeat}
+  .choix input:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+  .besoins .case{grid-column:1/-1;margin-top:18px}
+  .case ::placeholder{color:#8d8d8d;opacity:1}
+
+  .rose{background:var(--rose);color:#000}
+  .rose .etiquette{color:#000}
+  .rose a{text-decoration:none}
+  .rose a:hover{text-decoration:underline;text-underline-offset:5px}
+  .rose a:focus-visible{outline:2px solid #000;outline-offset:3px}
+  .valeur{font-family:var(--serif);font-weight:300;font-size:clamp(16px,2.2vw,36px);line-height:1.25;overflow-wrap:anywhere}
+  .coordonnees{padding-top:96px}
+  .ou{padding-top:120px;padding-bottom:110px}
+  .ou ul{grid-column:2/-1;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 24px}
+  .ou .valeur{font-size:clamp(21px,2.3vw,36px)}
+
+  .anim{display:block;width:100%;height:clamp(260px,56.25vw,760px);object-fit:cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(180deg,transparent,#000 22%,#000 78%,transparent)}
+
+  footer{padding:22px 20px 28px;background:#000;font-size:13px;text-align:center}
+
+  .message{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#ffd84d;color:#111;padding:10px 16px;border-radius:8px;font-size:14px;z-index:50;display:none;width:max-content;max-width:90vw;text-align:center}
+
+  @media (max-width:991px){
+    .demande{grid-template-columns:1fr;row-gap:44px}
+    form{grid-column:1}
+  }
+  @media (max-width:767px){
+    .haut{height:420px}
+    .logo{width:190px;top:20px;left:5vw}
+    .menu{gap:4px;padding:0 6px}
+    .menu>a,.menu>.sous{flex:1 1 0}
+    .menu>a,.menu>.sous>button{font-size:clamp(10.5px,calc((100vw - 24px)/28),17px);padding:10px 0}
+    .liste{min-width:240px}
+    .demande,.coordonnees,.ou{grid-template-columns:1fr;row-gap:28px;padding-left:5vw;padding-right:5vw}
+    .demande{padding-top:56px;padding-bottom:72px}
+    .demi,.tiers{grid-column:span 6}
+    .besoins{grid-template-columns:1fr}
+    .envoyer{justify-self:stretch}
+    .coordonnees{padding-top:56px}
+    .coordonnees .valeur{font-size:21px}
+    .ou{padding-top:52px;padding-bottom:60px}
+    .ou ul{grid-column:1;gap:22px 16px}
+  }
+</style>
+</head>
+<body>
+
+<div class="bandeau">Dessin de la page « Contact », version 3. Ce n'est pas le vrai site.</div>
+
+<header class="haut">
+  <video class="fond" autoplay muted loop playsinline poster="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab%2F69e29060f209c74d9a0c3dcd_NozinProd%20-%20REELS%202026_poster.0000000.jpg">
+    <source src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab%2F69e29060f209c74d9a0c3dcd_NozinProd%20-%20REELS%202026_mp4.mp4" type="video/mp4">
+  </video>
+  <img class="logo" src="https://cdn.prod.website-files.com/69c6f2db225e6e5854b886ab/69ca90490019e3a02fb447b3_NOZIN_PROD_Format_long-BLANC.png" alt="Logo Nozin Prod">
+</header>
+
+<nav class="menu" id="menu" aria-label="Menu principal">
+  <a href="#" data-hors>Projets</a>
+  <div class="sous" id="sous">
+    <button type="button" id="btn-sous" aria-expanded="false">Expertises ▾</button>
+    <div class="liste">
+      <a href="#" data-hors>Conférences &amp; évènements</a>
+      <a href="#" data-hors>Productions audiovisuelles</a>
+      <a href="#" data-hors>Projets spéciaux</a>
+    </div>
+  </div>
+  <a href="#" data-hors>À propos</a>
+  <a href="#formulaire" class="contact">Contact</a>
+</nav>
+
+<section class="demande" id="formulaire">
+  <h1>Demandez<br>un devis</h1>
+  <form id="devis">
+      <div class="case demi"><label for="prenom">Prénom *</label><input id="prenom" name="prenom" type="text" autocomplete="off" required></div>
+      <div class="case demi"><label for="nom">Nom *</label><input id="nom" name="nom" type="text" autocomplete="off" required></div>
+      <div class="case demi"><label for="email">Email *</label><input id="email" name="email" type="email" autocomplete="off" required></div>
+      <div class="case demi"><label for="telephone">Numéro de téléphone *</label><input id="telephone" name="telephone" type="tel" autocomplete="off" required></div>
+      <div class="case"><label for="service">Service *</label>
+        <select id="service" name="service" required>
+          <option value="">Services</option>
+          <option data-cle="conferences">Conférences &amp; Évènements</option>
+          <option data-cle="productions">Productions audiovisuelles</option>
+          <option data-cle="speciaux">Projets spéciaux</option>
+        </select>
+      </div>
+      <fieldset class="besoins" data-service="conferences" hidden disabled>
+        <legend>De quoi avez-vous besoin ?</legend>
+        <label class="choix"><input type="checkbox" name="besoin" value="Régie vidéo"><span>Régie vidéo</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Captation multi-caméras"><span>Captation multi-caméras</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Projection et écrans LED"><span>Projection et écrans LED</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Streaming"><span>Streaming</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Son, lumière et scène"><span>Son, lumière et scène</span></label>
+        <div class="case"><label for="personnes">Nombre de personnes attendues</label><input id="personnes" name="personnes" type="text" inputmode="numeric" autocomplete="off" placeholder="Ex. : 80"></div>
+      </fieldset>
+      <fieldset class="besoins" data-service="productions" hidden disabled>
+        <legend>Quel type de production ?</legend>
+        <label class="choix"><input type="checkbox" name="besoin" value="Film d’entreprise ou institutionnel"><span>Film d’entreprise ou institutionnel</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Programme ou magazine TV"><span>Programme ou magazine TV</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Documentaire"><span>Documentaire</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Format web et YouTube"><span>Format web et YouTube</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Contenu événementiel"><span>Contenu événementiel</span></label>
+      </fieldset>
+      <fieldset class="besoins" data-service="speciaux" hidden disabled>
+        <legend>De quoi avez-vous besoin ?</legend>
+        <label class="choix"><input type="checkbox" name="besoin" value="Mapping vidéo"><span>Mapping vidéo</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Dispositifs scéniques et visuels"><span>Dispositifs scéniques et visuels</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Shows audiovisuels"><span>Shows audiovisuels</span></label>
+        <label class="choix"><input type="checkbox" name="besoin" value="Synchronisation et timecode"><span>Synchronisation et timecode</span></label>
+      </fieldset>
+      <div class="case tiers"><label for="lieu">Lieu</label><input id="lieu" name="lieu" type="text" placeholder="Ex. : hôtel, salle"></div>
+      <div class="case tiers"><label for="date">Date</label><input id="date" name="date" type="date"></div>
+      <div class="case tiers"><label for="budget">Budget</label>
+        <select id="budget" name="budget">
+          <option value="">Choisir une tranche</option>
+          <option>Tranche 1 : montant à choisir</option>
+          <option>Tranche 2 : montant à choisir</option>
+          <option>Tranche 3 : montant à choisir</option>
+          <option>Je ne sais pas encore</option>
+        </select>
+</div>
+      <div class="case"><label for="message-texte">Message</label><textarea id="message-texte" name="message" placeholder="Ex. : votre objectif, les horaires, les contraintes du lieu"></textarea></div>
+      <input type="hidden" name="ref" id="ref">
+      <button type="submit" class="envoyer">Envoyer</button>
+  </form>
+</section>
+
+<div class="rose">
+  <section class="coordonnees">
+    <h2>Où nous<br>trouver</h2>
+    <div>
+      <p class="etiquette">Adresse</p>
+      <p class="valeur"><a href="#" data-hors>22 ancien K-dis,<br>Saint Martin 97150,<br>Saint-Martin</a></p>
+    </div>
+    <div>
+      <p class="etiquette">Courriel</p>
+      <p class="valeur"><a href="mailto:nozinprod@gmail.com">nozinprod@gmail.com</a></p>
+    </div>
+  </section>
+
+  <section class="ou">
+    <h2>Suivez-<br>nous</h2>
+    <ul>
+      <li class="valeur"><a href="#" data-hors>Instagram</a></li>
+      <li class="valeur"><a href="#" data-hors>LinkedIn</a></li>
+      <li class="valeur"><a href="#" data-hors>YouTube</a></li>
+      <li class="valeur"><a href="#" data-hors>Facebook</a></li>
+    </ul>
+  </section>
+</div>
+
+<video class="anim" src="logo_anim.mp4" muted loop playsinline preload="auto" aria-label="Animation du logo Nozin Prod"></video>
+
+<footer>© NOZINPROD. 2026.</footer>
+
+<div class="message" id="message" role="status">Dans ce dessin, ce lien ne s'ouvre pas.</div>
+
+<script>
+  var menu = document.getElementById("menu"), sous = document.getElementById("sous"), bouton = document.getElementById("btn-sous");
+  function fermerSous() { sous.classList.remove("ouvert"); bouton.setAttribute("aria-expanded", "false"); }
+  function suivre() { menu.classList.toggle("fixe", menu.getBoundingClientRect().top <= 0.5 && window.scrollY > 0); }
+  window.addEventListener("scroll", suivre, { passive: true }); suivre();
+  bouton.addEventListener("click", function (e) {
+    e.stopPropagation();
+    bouton.setAttribute("aria-expanded", sous.classList.toggle("ouvert"));
+  });
+  document.addEventListener("click", fermerSous);
+
+  var message = document.getElementById("message"), minuterie;
+  document.querySelectorAll("[data-hors]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault();
+      message.style.display = "block";
+      clearTimeout(minuterie);
+      minuterie = setTimeout(function () { message.style.display = "none"; }, 2200);
+    });
+  });
+</script>
+<script>
+  document.getElementById("ref").value = new URLSearchParams(location.search).get("projet") || "";
+  document.getElementById("devis").addEventListener("submit", function (e) {
+    e.preventDefault();
+    message.textContent = "Dans ce dessin, rien n'est envoyé.";
+    message.style.display = "block";
+    clearTimeout(minuterie);
+    minuterie = setTimeout(function () { message.style.display = "none"; message.textContent = "Dans ce dessin, ce lien ne s'ouvre pas."; }, 2200);
+  });
+
+  var service = document.getElementById("service"), groupes = document.querySelectorAll(".besoins");
+  function montrerQuestions() {
+    var choisi = service.options[service.selectedIndex].dataset.cle || "";
+    groupes.forEach(function (g) { var vu = g.dataset.service === choisi; g.hidden = !vu; g.disabled = !vu; });
+  }
+  service.addEventListener("change", montrerQuestions);
+  document.getElementById("devis").addEventListener("reset", function () { setTimeout(montrerQuestions, 0); });
+  montrerQuestions();
+
+  var anim = document.querySelector(".anim");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    anim.addEventListener("loadeddata", function () { anim.currentTime = 4; });
+  } else {
+    new IntersectionObserver(function (vus) {
+      vus.forEach(function (v) {
+        if (v.isIntersecting) { anim.currentTime = 0; anim.play().catch(function () {}); }
+        else { anim.pause(); }
+      });
+    }, { threshold: 0.25 }).observe(anim);
+  }
+</script>
+</body>
+</html>
